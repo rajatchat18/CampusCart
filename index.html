@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCart | Student Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Campus<span>Cart.</span></a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#products">Explore</a>
+                <a href="#sell">Sell an Item</a>
+                <a href="#about">About</a>
+            </div>
+
+            <button class="fav-nav" onclick="showFavorites()">
+                ♥ Favourites <span id="favCount">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tagline">THE STUDENT MARKETPLACE</span>
+            <h1>Buy smarter.<br>Sell faster. <span>Save more.</span></h1>
+            <p>
+                Discover affordable second-hand books, gadgets,
+                stationery and more from fellow students.
+            </p>
+            <a href="#products" class="primary-btn">Explore Products →</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+                 alt="Student workspace">
+        </div>
+    </section>
+
+    <!-- Search -->
+    <section class="search-section" id="products">
+        <h2>Find what you need</h2>
+        <p>Great deals are just one search away.</p>
+
+        <input type="text" id="searchInput"
+               placeholder="Search books, laptops, calculators..."
+               oninput="renderProducts()">
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <button class="category-btn active" onclick="filterCategory('All', this)">All</button>
+        <button class="category-btn" onclick="filterCategory('Books', this)">Books</button>
+        <button class="category-btn" onclick="filterCategory('Electronics', this)">Electronics</button>
+        <button class="category-btn" onclick="filterCategory('Stationery', this)">Stationery</button>
+        <button class="category-btn" onclick="filterCategory('Accessories', this)">Accessories</button>
+        <button class="category-btn" onclick="filterCategory('Other', this)">Other</button>
+    </section>
+
+    <!-- Product Listings -->
+    <section class="products-section">
+        <div class="section-heading">
+            <div>
+                <h2>Latest Listings</h2>
+                <p>Find something useful at a better price.</p>
+            </div>
+            <span id="productCount"></span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <p class="empty-message" id="emptyMessage" hidden>
+            No products found. Try another search!
+        </p>
+    </section>
+
+    <!-- Sell Item -->
+
+<section id="sell">
+    <h2>Sell an Item</h2>
+
+    <form id="sellForm" onsubmit="addProduct(event)">
+
+        <input
+            type="text"
+            id="productName"
+            placeholder="Enter product name"
+            required
+        >
+
+        <input
+            type="number"
+            id="productPrice"
+            placeholder="Enter price in ₹"
+            min="1"
+            required
+        >
+
+        <select id="productCategory" required>
+            <option value="">Select Category</option>
+            <option value="Books">Books</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+        </select>
+
+        <input
+            type="url"
+            id="productImage"
+            placeholder="Paste image URL (optional)"
+        >
+
+        <button type="submit">Post Item</button>
+
+    </form>
+</section>
+
+
+    <!-- About -->
+    <section class="about-section" id="about">
+        <h2>Why CampusCart?</h2>
+        <div class="about-grid">
+            <div>
+                <h3>♻️ Reduce Waste</h3>
+                <p>Give your unused items a second life.</p>
+            </div>
+            <div>
+                <h3>💰 Save Money</h3>
+                <p>Find affordable products for student life.</p>
+            </div>
+            <div>
+                <h3>🤝 Student Community</h3>
+                <p>Buy and sell useful items with fellow students.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>CampusCart.</h2>
+        <p>Made for students, by students.</p>
+        <p>© 2026 CampusCart. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
